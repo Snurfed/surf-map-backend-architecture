@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- You are not tracking users across apps/websites -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+
+  <!-- Only include domains if NSPrivacyTracking is true -->
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+
+  <!-- Declare native data collection here if applicable (SDKs may have their own manifests). -->
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array/>
+
+  <!-- Declare "Required Reason API" usage here ONLY if you actually access them in native code. -->
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array/>
+</dict>
+</plist>

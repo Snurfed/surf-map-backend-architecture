@@ -1,0 +1,27 @@
+/* Baseline rules to prevent the “mystery top gap” under the header on iOS */
+
+/* Never let margins collapse against the header */
+.appHeader + * { margin-top: 0 !important; }
+
+/* Inside pages, kill the first child’s top margin (common cause) */
+.layoutContent > *:first-child,
+.page > *:first-child,
+main > *:first-child {
+  margin-top: 0 !important;
+}
+
+/* If any legacy mobile rule added extra top padding, neutralize it */
+@media (max-width: 820px) {
+  .content,
+  .page,
+  .page-inner,
+  .container,
+  main {
+    padding-top: 0 !important;
+  }
+}
+
+/* Utility: full-bleed sections can opt out and sit under the header if desired */
+.full-bleed-under-header {
+  margin-top: calc(var(--app-header-h, 56px) * -1);
+}

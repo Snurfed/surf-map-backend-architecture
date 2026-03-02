@@ -1,0 +1,20 @@
+{
+    "applinks": {
+      "apps": [],
+      "details": [
+        {
+          "appID": "TP87L97NTR.com.snurfed.app",
+          "paths": [
+            "/qr/*",
+            "/profile/*",
+            "/users/*",
+            "/user/*",
+            "/@*",
+            "/u/*",
+            "/checkins*"
+          ]
+        }
+      ]
+    }
+  }
+  

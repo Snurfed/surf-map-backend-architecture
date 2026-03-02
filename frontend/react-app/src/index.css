@@ -1,0 +1,174 @@
+/* =========================================================
+   SurfSnap — Global Styles (flowing header + typography)
+   ========================================================= */
+
+/* Load fonts (fast, variable weights) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Manrope:wght@600;700&display=swap");
+
+/* ---- CSS Variables (tweak here, benefit everywhere) ---- */
+:root{
+  /* Layout */
+  --header-h: 56px;                           /* visual height of header bar */
+  --bottom-nav-offset: 88px;                  /* fallback for tab bar area */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --bottom-nav-h: 76px;                       /* your icon bar height */
+  --content-bottom-inset: calc(
+    max(var(--safe-bottom), 18px) + var(--bottom-nav-h)
+  );
+
+  /* Typography */
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+             "Helvetica Neue", Arial, system-ui, "Apple Color Emoji",
+             "Segoe UI Emoji";
+  --font-accent: "Manrope", var(--font-ui);
+
+  /* Type scale (mobile-first) */
+  --fs-xxl: clamp(24px, 4.5vw, 32px); /* big titles */
+  --fs-xl:  clamp(20px, 3.8vw, 28px);
+  --fs-lg:  clamp(18px, 3.4vw, 22px);
+  --fs-md:  16px;                      /* base body (prevents iOS zoom) */
+  --fs-sm:  14px;                      /* meta */
+
+  /* Theme */
+  --app-bg: #f9f9f9;
+  --card: #ffffff;
+  --border: #e9edf2;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root {
+  height: 100%;
+  margin: 0; padding: 0;
+  -webkit-text-size-adjust: 100%;
+  background: var(--app-bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+#root { min-height: var(--vvh, 100vh); display:flex; flex-direction:column; }
+img { max-width: 100%; height: auto; display:block; }
+button, a, [role="button"] { touch-action: manipulation; }
+html, body { overscroll-behavior-y: contain; }
+
+/* iOS Safari auto-zoom fix: keep form controls ≥16px */
+input, select, textarea, button {
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+
+/* ---- Flowing header rules (yours, kept) ---- */
+/* The header is in-flow, so NEVER push the body down globally */
+html, body { padding-top: 0 !important; }
+/* The first element after the header must not add space */
+.appHeader + * { margin-top: 0 !important; }
+
+/* ---- Page shells ---- */
+main.page, .page, main, .screen, .content, .container{
+  flex: 1 1 auto; min-height: 0;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  /* Use new inset so content never hides behind bottom nav or home bar */
+  padding-bottom: calc(var(--content-bottom-inset));
+}
+
+/* Kill phantom gaps from the first child within pages/wrappers */
+main > :first-child,
+.page > :first-child,
+.screen > :first-child,
+.content > :first-child,
+.container > :first-child{
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Utility: full-bleed sections can intentionally sit under the header if needed */
+.full-bleed-under-header { margin-top: calc(var(--header-h) * -1); }
+
+/* ---- Typography helpers ---- */
+h1, .h1 { font-family: var(--font-accent); font-weight: 700; letter-spacing: .2px; font-size: var(--fs-xxl); line-height: 1.15; }
+h2, .h2 { font-family: var(--font-accent); font-weight: 700; letter-spacing: .15px; font-size: var(--fs-xl);  line-height: 1.20; }
+h3, .h3 { font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; }
+body     { font-size: var(--fs-md); line-height: 1.5; }
+.small, .meta { font-size: var(--fs-sm); color: var(--muted); }
+
+/* Tabular numbers for prices/stats */
+.price, .stat, .mono-figures { font-feature-settings: "tnum" 1, "ss01" 1; }
+
+/* ---- Shared components & utilities ---- */
+
+/* Optional sticky header variant if/when you want it on a page */
+.app-header {
+  position: sticky;
+  top: var(--safe-top);
+  z-index: 10;
+  background: transparent;
+  transform: translateZ(0);
+}
+.app-header.scrolled { box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+
+/* Bottom nav (component container should use this class) */
+.bottom-nav{
+  position: sticky;
+  bottom: 0; left: 0; right: 0;
+  padding-bottom: var(--safe-bottom);
+  z-index: 20;
+  background: transparent; /* your nav card likely supplies its own bg */
+}
+
+/* Search dock near the bottom (Map/SearchBar).
+   We’ll lift this on keyboard with visualViewport in a small hook. */
+.search-dock{
+  will-change: transform;
+  transition: transform .2s ease;
+}
+
+/* Bottom-sheet primitives (Notifications, Spot actions, Profile menu) */
+.sheet-backdrop{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.35);
+  -webkit-backdrop-filter: saturate(1.1) blur(8px);
+  backdrop-filter: saturate(1.1) blur(8px);
+  display: grid; align-items: end;
+  z-index: 1500;
+}
+.sheet{
+  background: var(--card);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  box-shadow: 0 -8px 24px rgba(0,0,0,.12);
+  max-height: min(80vh, 640px);
+  overflow: auto;
+  padding: 12px 12px calc(16px + var(--safe-bottom));
+}
+body.sheet-open{ overflow: hidden; touch-action: none; }
+
+/* Generic cards & text utils */
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.muted{ color: var(--muted); }
+
+/* Media defaults */
+img:not(.leaflet-tile), video { border-radius: 12px; }
+
+/* hard reset for Leaflet tiles (prevents iOS sparkle artifacts) */
+.leaflet-tile {
+  border-radius: 0 !important;
+  image-rendering: auto;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+
+
+/* Tap highlight removal for cleaner feel */
+a, button { -webkit-tap-highlight-color: transparent; }

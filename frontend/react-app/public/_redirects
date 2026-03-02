@@ -1,0 +1,6 @@
+# ✅ Allow deep-link association files to be served as real static files
+/.well-known/*  /.well-known/:splat  200
+/apple-app-site-association  /.well-known/apple-app-site-association  200
+
+# ✅ SPA fallback (everything else goes to React)
+/*  /index.html  200

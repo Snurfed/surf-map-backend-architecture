@@ -1,0 +1,11 @@
+{
+  "appId": "com.surfsnap.app",
+  "appName": "SurfMap",
+  "webDir": "frontend/react-app/build",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}

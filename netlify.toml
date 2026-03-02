@@ -1,0 +1,21 @@
+[build]
+  base    = "frontend/react-app"
+  command = "npm ci && npm run build"
+  publish = "build"
+  node_version = "20"
+
+[[redirects]]
+  from = "/download"
+  to   = "/download/index.html"
+  status = 200
+
+
+[[redirects]]
+  from = "/*"
+  to   = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/delete-account"
+  to   = "/delete-account.html"
+  status = 200

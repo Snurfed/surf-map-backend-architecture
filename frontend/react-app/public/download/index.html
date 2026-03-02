@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snurfed • Get the App</title>
+
+    <!-- iOS Smart App Banner (Safari) -->
+    <meta name="apple-itunes-app" content="app-id=6755694111" />
+
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+        background: radial-gradient(1200px 600px at 20% 10%, #1fb6ff22, transparent),
+                    radial-gradient(900px 500px at 70% 30%, #00e5ff22, transparent),
+                    #07151c;
+        color: #fff;
+      }
+      .wrap {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+      }
+      .card {
+        width: min(620px, 100%);
+        border-radius: 24px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 12px 50px rgba(0,0,0,0.35);
+        padding: 22px;
+        backdrop-filter: blur(10px);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 14px;
+        line-height: 1.35;
+        color: rgba(255,255,255,0.82);
+      }
+      .fine {
+        margin-top: 10px;
+        font-size: 13px;
+        color: rgba(255,255,255,0.70);
+      }
+      .btns {
+        display: grid;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      a.btn, button.btn {
+        text-decoration: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 56px;
+        width: 100%;
+        border-radius: 18px;
+        font-weight: 900;
+        border: 1px solid rgba(255,255,255,0.16);
+        background: rgba(255,255,255,0.10);
+        color: #fff;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      a.btn.primary, button.btn.primary {
+        background: linear-gradient(135deg, rgba(31,182,255,0.95), rgba(0,229,255,0.80));
+        border: none;
+        color: #041016;
+      }
+      .divider {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255,255,255,0.10);
+      }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+      .tiny { font-size: 12px; color: rgba(255,255,255,0.62); }
+      .hidden { display: none; }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>Opening Snurfed…</h1>
+        <p id="sub">Taking you to the right app store.</p>
+
+        <div class="fine mono" id="status">Detecting device…</div>
+
+        <div class="divider">
+          <p style="margin-bottom: 10px;"><strong>If it doesn’t open automatically:</strong></p>
+          <div class="btns">
+            <a id="iosBtn" class="btn primary" href="#" rel="nofollow">Download on the App Store</a>
+            <a id="androidBtn" class="btn" href="#" rel="nofollow">Get it on Google Play</a>
+            <button id="retryBtn" class="btn" type="button">↻ Try again</button>
+          </div>
+          <div class="fine tiny" id="hint">
+            Tip: If you’re scanning from a desktop camera, open this link on your phone instead.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---- Store URLs (keep these) ----
+      const IOS_HTTPS = "https://apps.apple.com/us/app/snurfed/id6755694111";
+      const ANDROID_HTTPS = "https://play.google.com/store/apps/details?id=com.snurfed.app";
+
+      // Deep links (best-effort)
+      const IOS_DEEP = "itms-apps://apps.apple.com/us/app/snurfed/id6755694111";
+      const ANDROID_DEEP = "market://details?id=com.snurfed.app";
+
+      // If you prefer Android intent (sometimes works better from Chrome):
+      // const ANDROID_INTENT = "intent://details?id=com.snurfed.app#Intent;scheme=market;package=com.android.vending;end";
+
+      const iosBtn = document.getElementById("iosBtn");
+      const androidBtn = document.getElementById("androidBtn");
+      const retryBtn = document.getElementById("retryBtn");
+      const statusEl = document.getElementById("status");
+      const subEl = document.getElementById("sub");
+
+      function isIOS() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      }
+      function isAndroid() {
+        return /Android/i.test(navigator.userAgent);
+      }
+
+      // Optional: allow forcing behavior for testing:
+      // /qr?platform=ios  or /qr?platform=android
+      function forcedPlatform() {
+        try {
+          const u = new URL(window.location.href);
+          const p = (u.searchParams.get("platform") || "").toLowerCase();
+          if (p === "ios" || p === "android") return p;
+        } catch {}
+        return "";
+      }
+
+      function setButtons() {
+        iosBtn.href = IOS_HTTPS;
+        androidBtn.href = ANDROID_HTTPS;
+
+        // Show both by default; we’ll emphasize the detected platform
+        iosBtn.classList.add("primary");
+        androidBtn.classList.remove("primary");
+
+        const ios = isIOS();
+        const android = isAndroid();
+
+        if (ios) {
+          subEl.textContent = "Opening the App Store…";
+          androidBtn.classList.add("hidden"); // hide the irrelevant one on mobile
+          iosBtn.classList.remove("hidden");
+        } else if (android) {
+          subEl.textContent = "Opening Google Play…";
+          iosBtn.classList.add("hidden");
+          androidBtn.classList.remove("hidden");
+          androidBtn.classList.add("primary");
+          iosBtn.classList.remove("primary");
+        } else {
+          subEl.textContent = "Choose your store:";
+          iosBtn.classList.remove("hidden");
+          androidBtn.classList.remove("hidden");
+        }
+
+        // Make button clicks try deep link first on mobile (with fallback)
+        iosBtn.addEventListener("click", (e) => {
+          if (!isIOS()) return;
+          e.preventDefault();
+          tryDeepLink("ios");
+        });
+
+        androidBtn.addEventListener("click", (e) => {
+          if (!isAndroid()) return;
+          e.preventDefault();
+          tryDeepLink("android");
+        });
+      }
+
+      function tryDeepLink(platform) {
+        // Some browsers block immediate redirects unless user-initiated.
+        // We still try immediately; fallback keeps buttons available.
+        if (platform === "ios") {
+          statusEl.textContent = "Redirecting to App Store (iOS)…";
+          window.location.href = IOS_DEEP;
+          setTimeout(() => (window.location.href = IOS_HTTPS), 700);
+          return;
+        }
+
+        if (platform === "android") {
+          statusEl.textContent = "Redirecting to Google Play (Android)…";
+          window.location.href = ANDROID_DEEP;
+          setTimeout(() => (window.location.href = ANDROID_HTTPS), 700);
+          return;
+        }
+
+        // Desktop / unknown
+        statusEl.textContent = "Choose a store below.";
+      }
+
+      function autoRedirect() {
+        const forced = forcedPlatform();
+        const ios = forced === "ios" || (!forced && isIOS());
+        const android = forced === "android" || (!forced && isAndroid());
+
+        if (ios) return tryDeepLink("ios");
+        if (android) return tryDeepLink("android");
+
+        statusEl.textContent = "Desktop/unknown device detected — use the buttons below.";
+      }
+
+      // Init
+      setButtons();
+
+      retryBtn.addEventListener("click", () => autoRedirect());
+
+      // Auto redirect on page load
+      autoRedirect();
+    </script>
+  </body>
+</html>

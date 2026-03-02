@@ -1,0 +1,230 @@
+/* ==============================
+   ReelGrid.css
+   Clean, minimal reels grid
+   ============================== */
+
+/* Prevent iOS from auto-resizing text (which can trigger zoom side effects) */
+html, body {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Page wrapper (safe-area aware) ---------- */
+.reel-grid-container {
+  padding: 12px;
+  padding-top: 20px;
+  padding-top: calc(20px + constant(safe-area-inset-top));
+  padding-top: calc(20px + env(safe-area-inset-top));
+}
+
+/* ---------- Search ---------- */
+.reel-search-bar {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 16px;
+}
+
+.reel-search-input {
+  width: min(740px, 92vw);
+
+  /* thinner + more “iOS pill” */
+  height: 44px;              /* consistent tap target */
+  padding: 0 14px;           /* remove vertical padding */
+  border-radius: 12px;
+
+  border: 1px solid #e5e7eb;
+  outline: none;
+
+  font-size: 16px;           /* keep >=16px to prevent iOS zoom */
+  line-height: 44px;         /* vertically centers placeholder/text */
+
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  background: #fff;
+}
+
+
+@supports (-webkit-touch-callout: none) {
+  .reel-search-input { font-size: 17px; }
+}
+
+.reel-search-input::placeholder { color: #9aa0a6; }
+
+.reel-search-input:focus {
+  border-color: #93b3ff;
+  box-shadow: 0 0 0 4px rgba(147, 179, 255, 0.25);
+}
+
+/* ---------- Grid ---------- */
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .reel-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+}
+
+/* ---------- Tiles (button reset + feel) ---------- */
+.media-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;               /* square tiles */
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+
+  /* button reset */
+  appearance: none;
+  border: none;
+  padding: 0;
+  text-align: inherit;
+  color: inherit;
+
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.06),
+    0 8px 24px rgba(0,0,0,0.12);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .2s ease;
+  will-change: transform;
+}
+
+.media-card:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 8px rgba(0,0,0,0.10),
+    0 12px 32px rgba(0,0,0,0.18);
+}
+
+.media-card:focus { outline: none; }
+.media-card:focus-visible {
+  outline: 3px solid #93b3ff;
+  outline-offset: 2px;
+}
+
+.media-card.loading { opacity: 0.86; }
+.media-card.loaded  { opacity: 1; }
+
+/* ---------- Media elements ---------- */
+.grid-video,
+.reel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #111; /* mild skeleton bg while loading */
+}
+
+/* Don't blur tiles on mobile; just use a mild opacity for "loading" */
+.media-card.loading .grid-video,
+.media-card.loading .reel-image {
+  filter: none;              /* was: blur(6px); */
+  opacity: 0.9;              /* optional: keep a tiny "loading" hint */
+}
+
+
+/* Optional: prevent long press context menu on iOS videos */
+.grid-video { -webkit-touch-callout: none; }
+
+/* HIDE BUILT-IN CONTROLS IN TILE VIDEOS (progress bar, etc.) */
+.grid-video::-webkit-media-controls,
+.grid-video::-webkit-media-controls-enclosure,
+.grid-video::-webkit-media-controls-panel,
+.grid-video::-webkit-media-controls-play-button,
+.grid-video::-webkit-media-controls-timeline,
+.grid-video::-webkit-media-controls-current-time-display,
+.grid-video::-webkit-media-controls-time-remaining-display,
+.grid-video::-webkit-media-controls-volume-slider,
+.grid-video::-webkit-media-controls-mute-button,
+.grid-video::-webkit-media-controls-fullscreen-button,
+.grid-video::-webkit-media-controls-rewind-button,
+.grid-video::-webkit-media-controls-seek-back-button,
+.grid-video::-webkit-media-controls-seek-forward-button,
+.grid-video::-webkit-media-controls-download-button,
+.grid-video::-webkit-media-controls-toggle-closed-captions-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.grid-video {
+  pointer-events: none;   /* tiles are buttons; prevents accidental video UI taps */
+}
+
+/* ---------- Spot label / caption pill ---------- */
+.spot-tag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  background: rgba(0,0,0,0.58);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  backdrop-filter: saturate(120%) blur(4px);
+}
+
+/* ---------- Loader row ---------- */
+.loader {
+  text-align: center;
+  padding: 16px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .media-card,
+  .reel-search-input {
+    transition: none;
+  }
+  .media-card:hover { transform: none; }
+}
+
+/* ---------- Dark mode tweaks ---------- */
+@media (prefers-color-scheme: dark) {
+  .reel-search-input {
+    background: #0f1115;
+    color: #e8e8e8;
+    border-color: #2a2f3a;
+  }
+  .reel-search-input::placeholder { color: #8a8f99; }
+  .loader { color: #9aa0a6; }
+
+  .media-card {
+    background: #0a0a0a;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.25),
+      0 10px 30px rgba(0,0,0,0.35);
+  }
+}
+
+/* Ensure grid can scroll fully past bottom nav */
+.reel-grid-container {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+.reel-grid-container::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(255,255,255,0.9),
+    rgba(255,255,255,0)
+  );
+}

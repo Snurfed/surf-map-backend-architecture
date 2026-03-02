@@ -1,0 +1,17 @@
+node_modules
+.env
+uploads
+build
+dist
+.DS_Store
+npm-debug.log*
+yarn-error.log*
+/frontend/react-app/build
+/backend/uploads
+
+# Large artifacts
+*.zip
+*.ipa
+*.apk
+*.mov
+

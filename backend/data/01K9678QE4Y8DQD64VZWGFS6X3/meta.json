@@ -1,0 +1,18 @@
+{
+	"ulid": "01K9678QE4Y8DQD64VZWGFS6X3",
+	"minTime": 1762207597598,
+	"maxTime": 1762214400000,
+	"stats": {
+		"numSamples": 630,
+		"numFloatSamples": 630,
+		"numSeries": 105,
+		"numChunks": 105
+	},
+	"compaction": {
+		"level": 1,
+		"sources": [
+			"01K9678QE4Y8DQD64VZWGFS6X3"
+		]
+	},
+	"version": 1
+}

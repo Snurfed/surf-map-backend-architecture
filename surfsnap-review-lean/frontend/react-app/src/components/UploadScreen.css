@@ -1,0 +1,192 @@
+/* src/components/UploadScreen.css */
+
+:root {
+    --us-bg: #f6f7f9;
+    --us-card: #ffffff;
+    --us-border: #e5e7eb;
+    --us-text: #0f172a;
+    --us-muted: #6b7280;
+    --us-brand: #1d4ed8;
+    --us-brand-hover: #1840b6;
+    --us-shadow: 0 10px 30px rgba(0,0,0,.06);
+    --us-radius: 14px;
+    --us-radius-sm: 10px;
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --us-bg: #0b0c10;
+      --us-card: #111317;
+      --us-border: #21242b;
+      --us-text: #e5e7eb;
+      --us-muted: #9ca3af;
+      --us-brand: #3b82f6;
+      --us-brand-hover: #2f6ad1;
+    }
+  }
+  
+  .us-root {
+    min-height: 100vh;
+    background: var(--us-bg);
+    display: grid;
+    place-items: start center;
+    padding: 32px 16px;
+    color: var(--us-text);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  
+  .us-card {
+    width: min(980px, 96vw);
+    background: var(--us-card);
+    border: 1px solid var(--us-border);
+    border-radius: var(--us-radius);
+    box-shadow: var(--us-shadow);
+    padding: 24px;
+  }
+  
+  .us-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  .us-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  
+  .us-filemeta {
+    font-size: 13px;
+    color: var(--us-muted);
+  }
+  
+  .us-hidden { display: none; }
+  
+  /* Dropzone */
+  .us-dropzone {
+    margin-top: 16px;
+    border: 2px dashed var(--us-border);
+    border-radius: var(--us-radius-sm);
+    padding: 20px;
+    text-align: center;
+    color: var(--us-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  
+  /* Media preview */
+  .us-stage {
+    margin-top: 16px;
+    background: #0b0b0b;
+    border-radius: var(--us-radius-sm);
+    overflow: hidden;
+  }
+  .us-media {
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    display: block;
+    background: #000;
+  }
+  
+  /* Form */
+  .us-form { margin-top: 16px; }
+  .us-field { margin-top: 14px; }
+  .us-label { display: block; font-size: 14px; color: var(--us-muted); margin-bottom: 6px; }
+  .us-input,
+  .us-select {
+    width: 100%;
+    border: 1px solid var(--us-border);
+    background: var(--us-card);
+    color: var(--us-text);
+    border-radius: var(--us-radius-sm);
+    padding: 10px 12px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  .us-select { appearance: none; }
+  
+  .us-divider {
+    border-top: 1px solid var(--us-border);
+    margin: 18px 0 12px;
+  }
+  
+  .us-details-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  
+  .us-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(5, minmax(0,1fr));
+  }
+  @media (max-width: 900px) {
+    .us-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 560px) {
+    .us-grid { grid-template-columns: 1fr; }
+  }
+  
+  .us-error {
+    margin-top: 12px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  
+  .us-progress {
+    margin-top: 12px;
+    height: 8px;
+    background: #eef0f4;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .us-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--us-brand);
+    transition: width .2s ease;
+  }
+  
+  .us-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .us-pill {
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--us-border);
+    background: #f7f7f7;
+    color: var(--us-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .us-pill:disabled { opacity: .6; cursor: not-allowed; }
+  .us-primary {
+    border: none;
+    background: var(--us-brand);
+    color: #fff;
+  }
+  .us-primary:hover { background: var(--us-brand-hover); }
+  /* Edit mode: dropzone is disabled (metadata-only edits) */
+
+.us-dropzone--disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    pointer-events: none; /* prevent clicks/drag */
+  }
+
+  /* Make preview height adapt a bit better on mobile */
+.us-media {
+    height: min(60vh, 520px);
+  }
+  
+  

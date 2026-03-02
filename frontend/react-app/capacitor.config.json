@@ -1,0 +1,6 @@
+{
+  "appId": "com.snurfed.app",
+  "appName": "Snurfed",
+  "webDir": "build",
+  "bundledWebRuntime": false
+}

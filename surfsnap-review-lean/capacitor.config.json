@@ -1,0 +1,6 @@
+{
+  "appId": "com.surfsnap.app",
+  "appName": "SurfMap",
+  "webDir": "frontend",
+  "bundledWebRuntime": false
+}

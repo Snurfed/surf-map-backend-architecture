@@ -1,0 +1,490 @@
+/* ============================================================
+   GLOBAL OVERRIDES
+============================================================ */
+
+/* ✅ iOS: prevent input focus auto-zoom / viewport stuck */
+body.hide-bottom-nav input,
+body.hide-bottom-nav textarea,
+body.hide-bottom-nav select {
+  font-size: 16px !important;
+}
+
+
+body.ems-active .top-nav,
+body.ems-active .navbar,
+body.ems-active .header,
+body.ems-active .global-header {
+  display: none !important;
+}
+
+
+/* 🔽 NEW: hide bottom nav while EditMediaScreen is active */
+body.hide-bottom-nav .app-bottom-nav {
+  display: none !important;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  background: black !important;
+  margin: 0;
+  padding: 0;
+
+  /* ✅ keep layout stable on iOS */
+  height: 100%;
+  width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root,
+.App {
+  background: black !important;
+
+  /* ✅ prevent flex/fixed children from causing weird viewport math */
+  height: 100%;
+  width: 100%;
+}
+
+
+/* ✅ iOS viewport stability: prefer dynamic viewport units */
+.ems-root {
+  width: 100vw;
+  height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  .ems-root {
+    height: 100dvh;
+  }
+}
+
+/* ✅ helps flex children not overflow weirdly */
+.ems-media-area {
+  min-height: 0;
+}
+
+
+/* ============================================================
+   FULLSCREEN MEDIA WRAPPER
+============================================================ */
+
+.ems-media-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: none;
+}
+
+.ems-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+}
+
+
+/* ============================================================
+   DRAGGABLE TEXT OVERLAY
+============================================================ */
+
+.ems-overlay {
+  position: absolute;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  z-index: 9999;
+  white-space: pre-wrap;
+}
+
+.ems-overlay input {
+  font-size: 26px;
+  background: transparent;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  outline: none;
+  padding: 4px 10px;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+.ems-overlay-delete {
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(10, 10, 20, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(8px);
+}
+
+
+/* ============================================================
+   RIGHT-SIDE TOOL RAIL
+============================================================ */
+
+.ems-rail {
+  position: absolute;
+  right: 16px;
+  top: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 5000;
+}
+
+.ems-rail-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 22px;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.ems-rail-btn-post {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ems-rail-btn-post[disabled] {
+  opacity: 0.65;
+  filter: grayscale(0.3);
+  cursor: default;
+}
+
+
+/* ============================================================
+   TAG USERS MODAL
+============================================================ */
+
+.ems-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9000;
+}
+
+.ems-modal-box {
+  width: 88%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.ems-user-row {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ems-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.ems-user-info {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+}
+
+
+/* ============================================================
+   BOTTOM SHEET (SLIDING PANEL)
+============================================================ */
+
+.ems-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -90%;
+  background: #fff;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  padding: 18px 16px calc(env(safe-area-inset-bottom, 0px) + 34px);
+  max-height: 82vh;
+
+  /* ✅ KEY: allow dropdowns to overflow outside the sheet */
+  overflow-y: auto;
+  overflow-x: visible;
+
+  transition: bottom 0.32s ease;
+  box-shadow: 0 -4px 34px rgba(0, 0, 0, 0.45);
+  z-index: 8000;
+}
+
+.ems-sheet-handle {
+  width: 54px;
+  height: 5px;
+  background: #ccc;
+  border-radius: 4px;
+  margin: 10px auto 16px;
+}
+
+
+/* ============================================================
+   FIELDS & INPUTS
+============================================================ */
+
+.ems-field {
+  margin-bottom: 16px;
+
+  /* ✅ KEY: don't clip the SearchBar dropdown */
+  position: relative;
+  overflow: visible;
+}
+
+
+.ems-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ems-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  background: #f9fafb;
+  box-sizing: border-box;
+}
+
+.ems-selected-spot {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #111;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #f3f4f6;
+}
+
+
+/* ============================================================
+   TAG PREVIEW CHIPS
+============================================================ */
+
+.ems-tag-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ems-tag-chip {
+  padding: 6px 10px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* Floating tags inside media (bottom-left strip) */
+.ems-tag-floating {
+    position: absolute;
+    left: 12px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    z-index: 9999;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .ems-tag-badge {
+    position: relative;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+  
+  /* Tiny Edit / Remove popover above the badge */
+  .ems-tag-popover {
+    position: absolute;
+    bottom: 120%;
+    left: 0;
+    display: flex;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.95);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  }
+  
+  .ems-tag-popover button {
+    border-radius: 999px;
+    border: none;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .ems-tag-popover button:first-child {
+    background: #e5e7eb;
+    color: #111827; /* Edit */
+  }
+  
+  .ems-tag-popover button:last-child {
+    background: #fee2e2;
+    color: #b91c1c; /* Remove */
+  }
+  
+
+/* ============================================================
+   UPLOAD PROGRESS BAR
+============================================================ */
+
+.ems-upload-bar-wrapper {
+  position: absolute;
+  top: env(safe-area-inset-top, 12px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  z-index: 1300;
+  pointer-events: none;
+}
+
+.ems-upload-bar {
+  width: 100%;
+  max-width: 420px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  overflow: hidden;
+}
+
+.ems-upload-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #6366f1, #ec4899);
+  transition: width 0.25s ease-out;
+}
+
+.ems-upload-bar-text {
+  font-size: 12px;
+  color: #e5e7eb;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+
+/* ============================================================
+   SEARCHBAR FIXES
+============================================================ */
+
+/* ✅ Make sure dropdown is above the sheet and clickable */
+#spot-search-list,
+[id*="spot-search-list"],
+.search-results,
+.searchbar-dropdown,
+.react-search-bar,
+.searchbar-container {
+  z-index: 99999 !important;
+}
+
+/* ✅ Give any results list room + scrolling (DO NOT force position absolute) */
+#spot-search-list,
+[id*="spot-search-list"],
+.search-results,
+.searchbar-dropdown {
+  max-height: min(50vh, 360px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  /* keep it visible */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+
+/* ✅ Critical: prevent sheet from clipping results */
+.ems-sheet,
+.ems-field {
+  overflow: visible;
+}
+
+
+/* Back button for EditMediaScreen */
+.ems-back-btn {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: 12px;
+    z-index: 9999;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f9fafb;
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+  }
+  
+  .ems-back-btn:active {
+    transform: scale(0.97);
+  }
+  
+
+  .ems-spot-required {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #ef4444; /* red */
+    font-weight: 500;
+    opacity: 0.9;
+  }
+  

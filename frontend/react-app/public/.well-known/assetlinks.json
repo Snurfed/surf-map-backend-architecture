@@ -1,0 +1,13 @@
+[
+    {
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.snurfed.app",
+        "sha256_cert_fingerprints": [
+          "BD:B0:1C:43:2F:CB:C2:36:5A:B6:F7:CD:24:63:1C:89:E2:CE:E7:85:07:F0:94:CC:DC:BC:85:43:A6:EF:CC:53"
+        ]
+      }
+    }
+  ]
+  

@@ -1,0 +1,76 @@
+/* src/App.css — global reset + layout variables */
+:root {
+  --app-header-h: 56px;   /* AppHeader height fallback */
+  --app-bottom-nav: 0px;  /* BottomNav height fallback (set on mobile) */
+  --vvh: 100vh;           /* Fallback viewport height before JS tuning */
+}
+
+
+/* Predictable box model */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Fill the viewport and remove default gaps */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobile viewport stability */
+#root { min-height: var(--vvh, 100vh); }
+
+
+/* Keep pages snug — no surprise margins/padding */
+.app, main, .page {
+  margin: 0;
+  padding: 0;
+}
+
+/* Utility for full-screen pages that must respect header/nav */
+.fill-screen {
+  height: calc(100vh - var(--app-header-h, 56px) - var(--app-bottom-nav, 0px));
+}
+
+/* Images behave nicely */
+img { max-width: 100%; height: auto; display: block; }
+
+/* Links without layout noise */
+a { color: inherit; text-decoration: none; }
+
+/* ---- Remove CRA demo styles that cause layout conflicts ---- */
+.App { text-align: initial; }
+.App-logo { height: auto; }
+.App-header {
+  background: none;
+  min-height: auto;
+  display: block;
+  align-items: initial;
+  justify-content: initial;
+  color: inherit;
+}
+.App-link { color: inherit; }
+
+@keyframes App-logo-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Prevent the “mystery gap” under the header on iOS:
+   1) the wrapper creates a new block formatting context (set in JS)
+   2) first child cannot add a top margin gap */
+[data-under-header] { display: flow-root; }
+[data-under-header] > :first-child { margin-top: 0 !important; }
+
+/* Also make sure nothing adds extra margin right under the header */
+.appHeader + main,
+.appHeader + div,
+.appHeader + * {
+  margin-top: 0 !important;
+}
+
+body.reel-open [data-bottom-nav],
+body.reel-open .bottom-nav,
+body.reel-open #bottom-nav,
+body.reel-open #bottomNav {
+  display: none !important;
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Snurfed</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>armv7</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Snurfed uses your photo library so you can share and save surf and snow photos and videos.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Snurfed needs permission to save photos and videos from chats to your photo library.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Snurfed uses the camera so you can record surf and snow clips.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Snurfed uses the microphone to record sound with your videos and voice messages.</string>
+
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Snurfed uses your location to show nearby surfers, nearby shops, and local surf/ski spots when you tap "My location".</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Snurfed uses your location to show nearby surfers, nearby shops, and local surf/ski spots while you’re using the app.</string>
+</dict>
+</plist>
